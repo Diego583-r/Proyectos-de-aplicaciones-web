@@ -1,103 +1,149 @@
+/* Reset básico */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: #fefdfc;
+}
+
 body {
-    background-color: #000000;
-    color: #ffffff;
-    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  width: 45%;
+  margin: 24px auto;
+  min-height: calc(100vh - 48px);
+  min-height: calc(100dvh - 48px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e4e4e4;
+  border-radius: 15px;
+  color: #25221e;
+  font: 1rem/1.6 Inter, system-ui, sans-serif;
 }
 
+/* Título centrado, con el buscador y el botón debajo. */
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-radius: 10px;
-    padding: 12px 16px;
-    background-color: #1c1c1e;
-    box-shadow: 0 4px 5px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    gap: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 5%;
+  border-bottom: 1px solid #e4e4e4;
 }
 
-.logo {
-    height: 40px;
+header h1 {
+  width: 100%;
+  margin-bottom: 8px;
+  text-align: center;
+  font-family: Graphik, Inter, system-ui, sans-serif;
+  font-size: clamp(2rem, 3vw, 2.625rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
-.desarrolladores {
-    border: solid;
-    border-width: 2px;
-    border-color: #303032;
-    border-radius: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 16px;
-    background-color: #1c1c1e;
-    box-shadow: 0 4px 5px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    gap: 20px;
+header search {
+  flex: 1 1 10rem;
+  max-width: 16rem;
+  min-width: 0;
 }
 
-.header-branding {
-    border: solid;
-    border-width: 2px;
-    border-color: #303032;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    border-radius: 12px;
-    padding: 10px 16px;
-    background-color: #1c1c1e;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+header input, header button {
+  min-height: 44px;
+  font: inherit;
+  border-radius: 8px;
 }
 
-.nav {
-    display: flex;
-    gap: 24px;
-    border-radius: 12px;
-    padding: 10px 20px;
-    background-color: #1c1c1e;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+header input {
+  width: 100%;
+  padding: 8px 14px;
+  border: 1px solid #d8d7d6;
+  background: white;
+  color: #25221e;
 }
 
-.nav a {
-    color: #ebbd2b;
-    text-decoration: none;
-    font-weight: 500;
+header input::placeholder {
+  color: #6f6c69;
 }
 
+header button {
+  padding: 8px 20px;
+  border: 0;
+  background: #e34432;
+  color: white;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  box-shadow: 0 3px 0 #ffb399;
+  cursor: pointer;
+}
+
+header button:hover {
+  background: #c53727;
+}
+
+header button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #ffb399;
+}
+
+header :focus-visible {
+  outline: 2px solid #25221e;
+  outline-offset: 3px;
+}
+
+/* Cada li que crea JavaScript se convierte en una tarjeta. */
 main {
-    border: none;
-    background-color: transparent;
-    border-radius: 8px;
-    padding: 15px 0;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+  flex: 1;
+  padding: 24px 5% 32px;
 }
 
-.seccion-todas-tareas-cuadro {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 15px;
-    background-color: #1c1c1e;
-    border-radius: 16px;
-    padding: 20px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+#tareas ul {
+  list-style: none;
+  display: grid;
+  gap: 12px;
 }
 
-.titulo-tareas {
-    padding: 0 0 5px 0;
-    margin: 0;
-    font-size: 1.5rem;
-    font-weight: 600;
-    background-color: #2c2c2e;
-    border-radius: 12px;
-    padding: 8px 15px;
+#tareas li {
+  min-width: 0;
+  padding: 16px 24px;
+  border-radius: 15px;
+  background: #ffefe5;
+  overflow-wrap: anywhere;
 }
 
-.tareas {
-    border: none;
-    background-color: #2c2c2e;
-    display: flex;
-    align-items: center;
-    border-radius: 12px;
-    padding: 16px 20px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+#tareas li:nth-child(3n + 2) {
+  background: #ebf5f0;
+}
+
+#tareas li:nth-child(3n) {
+  background: #fff5db;
+}
+
+#tareas h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+#tareas p {
+  margin-top: 4px;
+  color: #625e5a;
+}
+
+footer {
+  padding: 20px 5%;
+  background: #fff6f0;
+  color: #6f6c69;
+  border-radius: 0 0 14px 14px;
+}
+
+footer small {
+  font-size: 0.875rem;
+}
+
+@media (max-width: 900px) {
+  body {
+    width: calc(100% - 32px);
+  }
 }
